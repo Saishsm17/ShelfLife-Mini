@@ -17,15 +17,12 @@ const dataFile = path.join(dataDir, "items.json");
 const usersFile = path.join(dataDir, "users.json");
 
 
-const allowedOrigins = [
-  "http://localhost:5173",
-  "https://shelllife.netlify.app",
-  "https://shelflife.netlify.app"
-];
-
 app.use(cors({
-  origin: allowedOrigins,
-  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+  origin: [
+    "http://localhost:5173",
+    "https://shellflife.netlify.app"
+  ],
+  methods: ["GET", "POST", "PUT", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization"]
 }));
 
