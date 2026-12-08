@@ -16,7 +16,14 @@ const dataDir = path.join(__dirname, "data");
 const dataFile = path.join(dataDir, "items.json");
 const usersFile = path.join(dataDir, "users.json");
 
-app.use(cors());
+app.use(cors({
+  origin: [
+    "http://localhost:5173",
+    "https://shelflife.netlify.app"
+  ],
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+}));
 app.use(express.json());
 
 if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
@@ -137,4 +144,6 @@ app.delete("/api/items/:id", requireAuth, (req, res) => {
   res.json({ message: "Food item deleted successfully" });
 });
 
-app.listen(PORT, () => console.log(`ShelfLife API running at http://localhost:${PORT}`));
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`ShelfLife API running on port ${PORT}`);
+});

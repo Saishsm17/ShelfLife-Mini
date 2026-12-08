@@ -7,7 +7,7 @@ import {
   Mail, LockKeyhole, UserRound, ArrowRight, Sparkles
 } from "lucide-react";
 
-const API = "http://localhost:5000/api";
+const API = import.meta.env.VITE_API_URL;
 const categories = ["Fruits", "Vegetables", "Dairy", "Bakery", "Meat & Fish", "Beverages", "Snacks", "Other"];
 const emptyForm = { name: "", category: "Fruits", quantity: "1", unit: "pcs", expiryDate: "" };
 
