@@ -16,14 +16,19 @@ const dataDir = path.join(__dirname, "data");
 const dataFile = path.join(dataDir, "items.json");
 const usersFile = path.join(dataDir, "users.json");
 
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://shelllife.netlify.app",
+  "https://shelflife.netlify.app"
+];
+
 app.use(cors({
-  origin: [
-    "http://localhost:5173",
-    "https://shelllflife.netlify.app"
-  ],
-  methods: ["GET", "POST", "PUT", "DELETE"],
+  origin: allowedOrigins,
+  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
   allowedHeaders: ["Content-Type", "Authorization"]
 }));
+
 app.use(express.json());
 
 if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
